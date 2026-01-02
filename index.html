@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safa Traders - Portal</title>
+    <meta name="description" content="Access your history and ledger for Safa Traders.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Login Section -->
+        <section id="login-section" class="active">
+            <div class="glass-card login-card">
+                <div class="logo">
+                    <i data-lucide="shopping-bag"></i>
+                    <h1>Safa Traders</h1>
+                </div>
+                <h2>Official Portal</h2>
+                <p>Enter your phone number to access your account</p>
+                <div class="input-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter your registered phone" autocomplete="tel">
+                </div>
+                <button id="login-btn" class="primary-btn">
+                    <span>Login</span>
+                    <i data-lucide="arrow-right"></i>
+                </button>
+                <div id="login-error" class="error-msg"></div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard-section">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button id="menu-toggle" class="ghost-btn">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="user-info">
+                        <i data-lucide="user" class="header-icon"></i>
+                        <div>
+                            <h2 id="user-name-display">Guest</h2>
+                            <p id="user-role-display"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="export-pdf-btn" class="secondary-btn">
+                        <i data-lucide="download"></i>
+                        <span class="btn-text">PDF</span>
+                    </button>
+                    <button id="logout-btn-header" class="ghost-btn">
+                        <i data-lucide="log-out"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Sidebar Menu -->
+            <div id="sidebar" class="sidebar">
+                <div class="sidebar-header">
+                    <h3>Menu</h3>
+                    <button id="close-menu" class="ghost-btn"><i data-lucide="x"></i></button>
+                </div>
+                <nav class="sidebar-nav">
+                    <button class="nav-item logout-nav" id="logout-btn-sidebar">
+                        <i data-lucide="log-out"></i>
+                        <span>Logout</span>
+                    </button>
+                </nav>
+            </div>
+            <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+            <main class="dashboard-content">
+                <!-- Summary Cards (Role Specific) -->
+                <div id="summary-container" class="summary-grid">
+                    <!-- Summary cards injected here -->
+                </div>
+
+                <!-- Navigation Tabs (Dynamic) -->
+                <div id="tabs-nav" class="tabs">
+                    <!-- Tabs will be injected here based on role -->
+                </div>
+
+                <!-- Tab Contents -->
+                <div id="tab-contents-container">
+
+                    <!-- Customer Views -->
+                    <div id="customer-orders-tab" class="role-tab-content tab-content">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Total</th>
+                                        <th>Paid</th>
+                                        <th>Balance</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customer-orders-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="customer-ledger-tab" class="role-tab-content tab-content">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Type</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customer-ledger-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Supplier Views -->
+                    <div id="supplier-purchases-tab" class="role-tab-content tab-content">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Total</th>
+                                        <th>Paid</th>
+                                        <th>Balance</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="supplier-purchases-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="supplier-ledger-tab" class="role-tab-content tab-content">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Type</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="supplier-ledger-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Staff Views -->
+                    <div id="staff-attendance-tab" class="role-tab-content tab-content">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="staff-attendance-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="staff-salaries-tab" class="role-tab-content tab-content">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Month</th>
+                                        <th>Payment Date</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="staff-salaries-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </section>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="overlay">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
